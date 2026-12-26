@@ -31,7 +31,7 @@ class IgnoreTimeDeltaSpec extends AnyFlatSpec, Matchers:
 
   it should "prevent the creation of instances with a negative delta" in {
     intercept[IllegalArgumentException] {
-      IgnoreTimeDelta(-1.second)
+      IgnoreTimeDelta((-1).second)
     }
   }
 

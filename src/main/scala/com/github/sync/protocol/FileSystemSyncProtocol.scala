@@ -101,8 +101,8 @@ class FileSystemSyncProtocol[ID, FILE <: Model.File[ID],
           val path = UriEncodingHelper.withTrailingSeparator(generatePath(elemWithParentData.parentData))
           val level = elemWithParentData.parentData.size
           elemWithParentData.element match
-            case f: Model.File[ID] => converter.toFileElement(f.asInstanceOf[FILE], path, level)
-            case f: Model.Folder[ID] => converter.toFolderElement(f.asInstanceOf[FOLDER], path, level)
+            case f: Model.File[?] => converter.toFileElement(f.asInstanceOf[FILE], path, level)
+            case f: Model.Folder[?] => converter.toFolderElement(f.asInstanceOf[FOLDER], path, level)
         }
     }
 

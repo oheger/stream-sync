@@ -18,30 +18,31 @@
 lazy val VersionStreamSync = "0.21-SNAPSHOT"
 
 /** Definition of versions for compile-time dependencies. */
-lazy val VersionCloudFiles = "0.10.1"
+lazy val VersionCloudFiles = "0.11"
 lazy val VersionDisruptor = "4.0.0"
-lazy val VersionLog4j = "2.25.3"
-lazy val VersionPekko = "1.4.0"
-lazy val VersionPekkoHttp = "1.3.0"
-lazy val VersionScala = "3.7.4"
+lazy val VersionLog4j = "2.26.1"
+lazy val VersionPekko = "2.1.0"
+lazy val VersionPekkoHttp = "2.0.1"
+lazy val VersionScala = "3.10.1"
 lazy val VersionScli = "1.1.0"
 lazy val VersionSprayJson = "1.3.6"
 
 /** Definition of versions for test dependencies. */
-lazy val VersionScalaTest = "3.2.19"
-lazy val VersionScalaTestMockito = "3.2.19.0"
-lazy val VersionWireMock = "3.13.2"
+lazy val VersionByteBuddy = "1.18.17"
+lazy val VersionScalaTest = "3.2.20"
+lazy val VersionScalaTestMockito = "3.2.20.0"
+lazy val VersionWireMock = "3.13.3"
 
 scalacOptions ++=
   Seq(
     "-feature",
     "-deprecation",
     "-unchecked",
-    "-Xfatal-warnings",
+    "-Werror",
     "-new-syntax"
   )
 
-lazy val ITest = config("integrationTest") extend Test
+lazy val ITest = config("integrationTest").extend(Test)
 ITest / parallelExecution := false
 
 lazy val akkaDependencies = Seq(
@@ -71,7 +72,9 @@ lazy val loggingDependencies = Seq(
 
 lazy val testDependencies = Seq(
   "org.scalatest" %% "scalatest" % VersionScalaTest % Test,
-  "org.scalatestplus" %% "mockito-5-12" % VersionScalaTestMockito % Test,
+  "org.scalatestplus" %% "mockito-5-23" % VersionScalaTestMockito % Test,
+  "net.bytebuddy" % "byte-buddy" % VersionByteBuddy % Test,
+  "net.bytebuddy" % "byte-buddy-agent" % VersionByteBuddy % Test,
   "org.apache.pekko" %% "pekko-testkit" % VersionPekko % Test,
   "org.apache.pekko" %% "pekko-actor-testkit-typed" % VersionPekko % Test,
   "org.wiremock" % "wiremock" % VersionWireMock % Test
