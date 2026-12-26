@@ -1,9 +1,9 @@
 # Stream Sync
 
-Single sbt project (Scala 3.10.1, sbt 2.1.4, JDK 21 in CI). `README.adoc` is the full user manual and CLI option reference.
+Single sbt project (Scala 3.10.1, sbt 2.1.4, JDK 25 in CI). `README.adoc` is the full user manual and CLI option reference.
 
 ## Build and verification
-- `sbt test` runs unit tests; `sbt "IntegrationTest/test"` (alias `ITest / test`) runs integration tests. CI runs both as separate jobs on JDK 21.
+- `sbt test` runs unit tests; `sbt "IntegrationTest/test"` (alias `ITest / test`) runs integration tests. CI runs both as separate jobs on JDK 25.
 - Focused runs: `sbt "testOnly com.github.sync.SyncTypesSpec"`, `sbt "IntegrationTest/testOnly com.github.sync.cli.LocalSyncSpec"`.
 - `sbt assembly` builds the fat jar (`target/out/jvm/scala-3.10.1/stream-sync/stream-sync-assembly-<version>.jar`, main class `com.github.sync.cli.Sync`) via sbt-assembly.
 - JDK 25 is supported without extra JVM flags thanks to the explicit ByteBuddy 1.18.17 test dependencies in `build.sbt` (Mockito otherwise pulls an older ByteBuddy that rejects Java 25).
