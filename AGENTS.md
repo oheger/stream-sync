@@ -1,13 +1,13 @@
 # Stream Sync
 
-Single sbt project (Scala 3.7.4, sbt 1.11.7, JDK 21 in CI). `README.adoc` is the full user manual and CLI option reference.
+Single sbt project (Scala 3.10.1, sbt 2.1.4, JDK 21 in CI). `README.adoc` is the full user manual and CLI option reference.
 
 ## Build and verification
 - `sbt test` runs unit tests; `sbt "IntegrationTest/test"` (alias `ITest / test`) runs integration tests. CI runs both as separate jobs on JDK 21.
 - Focused runs: `sbt "testOnly com.github.sync.SyncTypesSpec"`, `sbt "IntegrationTest/testOnly com.github.sync.cli.LocalSyncSpec"`.
-- `sbt assembly` builds the fat jar (`target/scala-3.7.4/stream-sync-assembly-<version>.jar`, main class `com.github.sync.cli.Sync`) via sbt-assembly.
-- On JDK 25, Mockito/ByteBuddy tests fail with "Java 25 (69) is not supported"; use JDK 21 or pass `-Dnet.bytebuddy.experimental=true` to sbt (`sbt -Dnet.bytebuddy.experimental=true test 'IntegrationTest/test'`).
-- `-new-syntax` and `-Xfatal-warnings` are set in `build.sbt`: Scala 3 new control syntax is required, and any warning fails compilation.
+- `sbt assembly` builds the fat jar (`target/out/jvm/scala-3.10.1/stream-sync/stream-sync-assembly-<version>.jar`, main class `com.github.sync.cli.Sync`) via sbt-assembly.
+- JDK 25 is supported without extra JVM flags thanks to the explicit ByteBuddy 1.18.17 test dependencies in `build.sbt` (Mockito otherwise pulls an older ByteBuddy that rejects Java 25).
+- `-new-syntax` and `-Werror` are set in `build.sbt`: Scala 3 new control syntax is required, and any warning fails compilation.
 - New `.scala`/`.sbt`/`.conf` files carry the Apache 2.0 copyright header (`Copyright 2018-2026 The Developers Team`) used across all sources.
 
 ## Layout and wiring
